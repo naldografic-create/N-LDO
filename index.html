@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="azul-rey">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0038a8" />
+  <title>NGD (Naldo Grafic Dessing)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* ================= TEMAS METÁLICOS Y DE ESTUDIO ================= */
+    :root, [data-theme="azul-rey"] {
+      --bg-app: #070d1d;
+      --bg-panel: #0f1b36;
+      --bg-card: #152548;
+      --border: #25468a;
+      --text-main: #f1f5f9;
+      --text-muted: #93b4e8;
+      --accent: #1d63ff;
+      --accent-grad: linear-gradient(135deg, #002b80 0%, #0047cc 45%, #3b82f6 100%);
+      --accent-text: #ffffff;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    [data-theme="naranja-metalizado"] {
+      --bg-app: #140b06;
+      --bg-panel: #22130b;
+      --bg-card: #2e1a0f;
+      --border: #8a3c12;
+      --text-main: #fff7ed;
+      --text-muted: #f5b98e;
+      --accent: #f97316;
+      --accent-grad: linear-gradient(135deg, #8c2d04 0%, #e85d04 42%, #ff9f43 72%, #c2410c 100%);
+      --accent-text: #ffffff;
+      --danger: #f43f5e;
+      --ok: #4ade80;
+    }
+
+    [data-theme="oro-metalizado"] {
+      --bg-app: #110e07;
+      --bg-panel: #1d180c;
+      --bg-card: #292211;
+      --border: #8a6d1f;
+      --text-main: #fefce8;
+      --text-muted: #e6d18a;
+      --accent: #d4af37;
+      --accent-grad: linear-gradient(135deg, #7a5908 0%, #d4af37 45%, #f9e79f 72%, #a67c00 100%);
+      --accent-text: #141005;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    [data-theme="ngd-fusion"] {
+      --bg-app: #090c14;
+      --bg-panel: #121826;
+      --bg-card: #1a2235;
+      --border: #b8860b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #d4af37;
+      --accent-grad: linear-gradient(135deg, #0038a8 0%, #d4af37 52%, #e85d04 100%);
+      --accent-text: #ffffff;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    [data-theme="claro"] {
+      --bg-app: #eef2f6;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0038a8;
+      --accent-grad: linear-gradient(135deg, #0038a8 0%, #2563eb 100%);
+      --accent-text: #ffffff;
+      --danger: #dc2626;
+      --ok: #16a34a;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 32px;
+    }
+
+    /* ================= BARRA SUPERIOR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-grad);
+      color: var(--accent-text);
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .theme-select {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 155px;
+    }
+
+    /* ================= CONTENEDOR PRINCIPAL ================= */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    /* ================= BOTONES E INPUTS ================= */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent-grad);
+      color: var(--accent-text);
+      border: none;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-active { outline: 2px solid var(--accent); background: var(--accent-grad); color: var(--accent-text); border-color: transparent; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+
+    label.ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    label.ctrl-label strong { color: var(--text-main); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 4px 0 8px 0;
+      cursor: pointer;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+    /* ================= LIENZO Y COMPARADOR ANTES/DESPUÉS ================= */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      max-height: 58vh;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .bg-checker {
+      background-color: #2b2b2b;
+      background-image:
+        linear-gradient(45deg, #3f3f3f 25%, transparent 25%),
+        linear-gradient(-45deg, #3f3f3f 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #3f3f3f 75%),
+        linear-gradient(-45deg, transparent 75%, #3f3f3f 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .canvas-holder {
+      position: relative;
+      display: none;
+      max-width: 100%;
+      max-height: 56vh;
+      line-height: 0;
+    }
+
+    .canvas-holder canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 56vh;
+      object-fit: contain;
+    }
+
+    #afterCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .compare-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(0,0,0,0.8);
+      pointer-events: none;
+      z-index: 10;
+      display: none;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      color: var(--accent-text);
+      border: 2px solid #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .compare-tag {
+      position: absolute;
+      top: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      pointer-events: none;
+      z-index: 11;
+      display: none;
+    }
+
+    .tag-before { left: 8px; }
+    .tag-after { right: 8px; }
+
+    .bg-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bg-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .bg-dot.active { border-color: #ffffff; transform: scale(1.1); }
+
+    /* ================= PALETA DE COLORES ================= */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .swatch-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .swatch-item.is-removed { border-color: var(--danger); opacity: 0.72; }
+    .swatch-item.is-halftone { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+    .swatch-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-color {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+
+    .swatch-codes {
+      font-size: 11px;
+      line-height: 1.25;
+      overflow: hidden;
+    }
+
+    .swatch-codes .hex {
+      font-weight: 800;
+      font-size: 12px;
+      font-family: monospace;
+      display: block;
+    }
+
+    .swatch-codes .rgb {
+      color: var(--text-muted);
+      font-size: 10px;
+      font-family: monospace;
+    }
+
+    .swatch-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .swatch-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 5px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .swatch-btn.del-on { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .swatch-btn.ht-on { background: var(--accent-grad); color: var(--accent-text); border: none; }
+
+    /* ================= NOTIFICACIONES ================= */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    .info-pill {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">NGD</div>
+    <div class="brand-title">
+      <h1>NGD</h1>
+      <span>Naldo Grafic Dessing</span>
+    </div>
+  </div>
+
+  <select id="themeSelect" class="theme-select" aria-label="Seleccionar tema">
+    <option value="azul-rey">Tema: Azul Rey</option>
+    <option value="naranja-metalizado">Tema: Naranja Metalizado</option>
+    <option value="oro-metalizado">Tema: Oro Metalizado</option>
+    <option value="ngd-fusion">Tema: NGD Fusión</option>
+    <option value="claro">Tema: Estudio Claro</option>
+  </select>
+</header>
+
+<main>
+  <!-- 1. CARGA Y LIENZO CON ANTES Y DESPUÉS -->
+  <section class="card">
+    <div class="card-title">
+      <span>1. Lienzo y Vista Previa</span>
+      <div class="row">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <button class="btn btn-primary btn-sm" id="btnUpload">Subir Imagen</button>
+        <button class="btn btn-sm" id="btnEyedropper" disabled>Cuentagotas</button>
+      </div>
+    </div>
+
+    <div class="stage-wrapper bg-checker" id="stageWrapper">
+      <div class="empty-msg" id="emptyMsg">
+        Toca <strong>Subir Imagen</strong> para cargar tu diseño.<br />
+        Podrás quitar colores, aplicar semitonos desde 1px y ver el antes y después.
+      </div>
+      <div class="canvas-holder" id="canvasHolder">
+        <canvas id="beforeCanvas"></canvas>
+        <canvas id="afterCanvas"></canvas>
+        <div class="compare-line" id="compareLine">
+          <div class="compare-handle">⇄</div>
+        </div>
+        <div class="compare-tag tag-before" id="tagBefore">ANTES</div>
+        <div class="compare-tag tag-after" id="tagAfter">DESPUÉS</div>
+      </div>
+    </div>
+
+    <!-- Controles del lienzo y comparador -->
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+      <div>
+        <label class="ctrl-label">
+          <span>Comparador Antes / Después</span>
+          <strong id="compareVal">50%</strong>
+        </label>
+        <div class="row">
+          <label class="check-row" style="min-width: 145px;">
+            <input type="checkbox" id="compareToggle" checked />
+            Activar división
+          </label>
+          <input type="range" id="compareSlider" min="0" max="100" value="50" style="flex:1; margin:0;" />
+        </div>
+      </div>
+
+      <div class="row" style="justify-content: space-between;">
+        <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Color del lienzo (solo vista):</span>
+        <div class="bg-swatches">
+          <button class="bg-dot bg-checker active" data-bg="checker" title="Transparente"></button>
+          <button class="bg-dot" data-bg="#000000" style="background:#000000;" title="Negro"></button>
+          <button class="bg-dot" data-bg="#808080" style="background:#808080;" title="Gris"></button>
+          <button class="bg-dot" data-bg="#ffffff" style="background:#ffffff;" title="Blanco"></button>
+          <button class="bg-dot" data-bg="#0038a8" style="background:#0038a8;" title="Azul Rey"></button>
+          <button class="bg-dot" data-bg="#dc2626" style="background:#dc2626;" title="Rojo"></button>
+          <input type="color" id="canvasBgCustom" value="#1e293b" title="Color personalizado" style="width:28px;height:28px;border:none;padding:0;background:none;cursor:pointer;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PALETA DE COLORES EXTRAÍDA -->
+  <section class="card">
+    <div class="card-title">
+      <span>2. Paleta de Colores y Códigos</span>
+      <span id="paletteCount" style="font-size:11px; color:var(--text-muted);">0 colores</span>
+    </div>
+
+    <div class="row" style="margin-bottom: 10px;">
+      <button class="btn btn-sm" id="btnHalftoneAll" disabled>Semitono a Todos</button>
+      <button class="btn btn-sm" id="btnHalftoneNone" disabled>Quitar Semitonos</button>
+      <button class="btn btn-sm" id="btnResetColors" disabled>Restaurar Colores</button>
+      <button class="btn btn-primary btn-sm" id="btnDlPalettePng" disabled>Descargar Paleta (PNG)</button>
+      <button class="btn btn-sm" id="btnDlPaletteTxt" disabled>Códigos (.TXT)</button>
+    </div>
+
+    <label class="ctrl-label">
+      <span>Tolerancia de coincidencia de color (Eliminar / Semitono)</span>
+      <strong id="toleranceVal">20%</strong>
+    </label>
+    <input type="range" id="toleranceSlider" min="1" max="80" value="20" />
+
+    <div class="palette-grid" id="paletteGrid">
+      <div style="grid-column:1/-1; font-size:12px; color:var(--text-muted); text-align:center; padding:12px;">
+        Sube una imagen para extraer automáticamente su paleta con códigos HEX, RGB y CMYK.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SEMITONOS Y SEMITRANSPARENCIAS -->
+  <section class="card">
+    <div class="card-title">
+      <span>3. Semitonos y Semitransparencias</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label class="ctrl-label">
+          <span>Trama de Semitono (mín. 1px)</span>
+          <strong id="htSizeVal">4 px</strong>
+        </label>
+        <input type="range" id="htSize" min="1" max="30" step="1" value="4" />
+      </div>
+
+      <div>
+        <label class="ctrl-label">
+          <span>Intensidad / Grosor del Punto (desde 1%)</span>
+          <strong id="htIntensityVal">55%</strong>
+        </label>
+        <input type="range" id="htIntensity" min="1" max="100" step="1" value="55" />
+      </div>
+
+      <div>
+        <label class="ctrl-label">
+          <span>Ángulo de la Trama</span>
+          <strong id="htAngleVal">45°</strong>
+        </label>
+        <input type="range" id="htAngle" min="0" max="90" step="1" value="45" />
+      </div>
+
+      <div>
+        <label class="ctrl-label"><span>Modo de Semitono</span></label>
+        <select id="htMode">
+          <option value="tone">Por Tono (Degradados)</option>
+          <option value="uniform">Uniforme (Colores Planos)</option>
+        </select>
+      </div>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin: 12px 0;" />
+
+    <label class="ctrl-label">
+      <span>Eliminar Semitransparencias (Umbral Alfa)</span>
+      <strong id="alphaThreshVal">0% (Desactivado)</strong>
+    </label>
+    <input type="range" id="alphaThresh" min="0" max="99" step="1" value="0" />
+
+    <label class="check-row" style="margin-top: 4px;">
+      <input type="checkbox" id="alphaHarden" checked />
+      Endurecer bordes a 100% sólido (elimina halos semitransparentes para DTF)
+    </label>
+  </section>
+
+  <!-- 4. MEDIDAS EN CENTÍMETROS Y DESCARGA -->
+  <section class="card">
+    <div class="card-title">
+      <span>4. Medidas en Centímetros y Exportación (300 DPI)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label class="ctrl-label"><span>Ancho (cm)</span></label>
+        <input type="number" id="widthCm" min="1" max="150" step="0.1" value="20.0" />
+      </div>
+      <div>
+        <label class="ctrl-label"><span>Alto (cm)</span></label>
+        <input type="number" id="heightCm" min="1" max="150" step="0.1" value="20.0" />
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: 10px; justify-content: space-between;">
+      <label class="check-row">
+        <input type="checkbox" id="lockRatio" checked />
+        Mantener proporción
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="exportNoBg" checked />
+        Descargar sin fondo (Transparente)
+      </label>
+    </div>
+
+    <div class="info-pill" id="dpiInfo">
+      Resolución de salida: 20.0 × 20.0 cm → 2362 × 2362 px a 300 DPI
+    </div>
+
+    <div class="grid-3" style="margin-top: 12px;">
+      <button class="btn btn-primary" id="btnExportPng" disabled>Descargar PNG (300 DPI)</button>
+      <button class="btn btn-primary" id="btnExportPsd" disabled>Descargar PSD (Photoshop)</button>
+      <button class="btn btn-primary" id="btnExportSvg" disabled>Descargar SVG (Corel / AI)</button>
+      <button class="btn" id="btnExportEps" disabled>Descargar EPS (Corel / AI)</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+  // Registrar Service Worker para funcionamiento offline en APK
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // ==================== ESTADO GLOBAL ====================
+  const state = {
+    origImg: null,
+    origRatio: 1,
+    previewW: 0,
+    previewH: 0,
+    origImageData: null,
+    palette: [], // { r, g, b, hex, cmyk, remove: false, halftone: false }
+    eyedropperActive: false,
+    canvasBg: 'checker',
+    renderTimer: null
+  };
+
+  // Matriz ordenada 10x10 (valores 0..99) para semitono real desde 1px y 1%
+  const MATRIX_10 = [
+    [98, 86, 74, 62, 54, 58, 66, 78, 90, 99],
+    [84, 70, 52, 40, 32, 36, 44, 56, 72, 88],
+    [68, 50, 30, 20, 12, 16, 24, 34, 48, 64],
+    [60, 38, 18,  8,  2,  4, 10, 22, 42, 61],
+    [53, 31, 11,  1,  0,  3, 13, 27, 45, 57],
+    [55, 35, 15,  5,  6,  7, 17, 29, 47, 59],
+    [63, 41, 21,  9, 14, 19, 25, 37, 49, 65],
+    [75, 51, 33, 23, 26, 28, 39, 46, 67, 79],
+    [87, 71, 51, 43, 45, 48, 57, 69, 81, 91],
+    [96, 85, 73, 63, 61, 64, 76, 83, 93, 97]
+  ];
+
+  // ==================== ELEMENTOS DOM ====================
+  const $ = (id) => document.getElementById(id);
+  const themeSelect = $('themeSelect');
+  const fileInput = $('fileInput');
+  const btnUpload = $('btnUpload');
+  const btnEyedropper = $('btnEyedropper');
+  const stageWrapper = $('stageWrapper');
+  const emptyMsg = $('emptyMsg');
+  const canvasHolder = $('canvasHolder');
+  const beforeCanvas = $('beforeCanvas');
+  const afterCanvas = $('afterCanvas');
+  const beforeCtx = beforeCanvas.getContext('2d', { willReadFrequently: true });
+  const afterCtx = afterCanvas.getContext('2d', { willReadFrequently: true });
+  const compareLine = $('compareLine');
+  const tagBefore = $('tagBefore');
+  const tagAfter = $('tagAfter');
+  const compareToggle = $('compareToggle');
+  const compareSlider = $('compareSlider');
+  const compareVal = $('compareVal');
+  const canvasBgCustom = $('canvasBgCustom');
+
+  const paletteGrid = $('paletteGrid');
+  const paletteCount = $('paletteCount');
+  const toleranceSlider = $('toleranceSlider');
+  const toleranceVal = $('toleranceVal');
+  const btnHalftoneAll = $('btnHalftoneAll');
+  const btnHalftoneNone = $('btnHalftoneNone');
+  const btnResetColors = $('btnResetColors');
+  const btnDlPalettePng = $('btnDlPalettePng');
+  const btnDlPaletteTxt = $('btnDlPaletteTxt');
+
+  const htSize = $('htSize');
+  const htSizeVal = $('htSizeVal');
+  const htIntensity = $('htIntensity');
+  const htIntensityVal = $('htIntensityVal');
+  const htAngle = $('htAngle');
+  const htAngleVal = $('htAngleVal');
+  const htMode = $('htMode');
+  const alphaThresh = $('alphaThresh');
+  const alphaThreshVal = $('alphaThreshVal');
+  const alphaHarden = $('alphaHarden');
+
+  const widthCm = $('widthCm');
+  const heightCm = $('heightCm');
+  const lockRatio = $('lockRatio');
+  const exportNoBg = $('exportNoBg');
+  const dpiInfo = $('dpiInfo');
+  const btnExportPng = $('btnExportPng');
+  const btnExportPsd = $('btnExportPsd');
+  const btnExportSvg = $('btnExportSvg');
+  const btnExportEps = $('btnExportEps');
+  const toastEl = $('toast');
+
+  // ==================== UTILIDADES ====================
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  function rgbToCmyk(r, g, b) {
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const k = 1 - Math.max(rn, gn, bn);
+    if (k >= 1) return 'C:0 M:0 Y:0 K:100';
+    const c = Math.round(((1 - rn - k) / (1 - k)) * 100);
+    const m = Math.round(((1 - gn - k) / (1 - k)) * 100);
+    const y = Math.round(((1 - bn - k) / (1 - k)) * 100);
+    return `C:${c} M:${m} Y:${y} K:${Math.round(k * 100)}`;
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 1000);
+  }
+
+  function updateDpiInfo() {
+    const w = Math.max(0.5, parseFloat(widthCm.value) || 20);
+    const h = Math.max(0.5, parseFloat(heightCm.value) || 20);
+    const pxW = Math.round((w / 2.54) * 300);
+    const pxH = Math.round((h / 2.54) * 300);
+    dpiInfo.textContent = `Resolución de salida: ${w.toFixed(1)} × ${h.toFixed(1)} cm → ${pxW} × ${pxH} px a 300 DPI`;
+  }
+
+  // ==================== TEMAS ====================
+  const savedTheme = localStorage.getItem('ngd_theme') || 'azul-rey';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  themeSelect.value = savedTheme;
+
+  themeSelect.addEventListener('change', () => {
+    const t = themeSelect.value;
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('ngd_theme', t);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const map = {
+      'azul-rey': '#0038a8',
+      'naranja-metalizado': '#e85d04',
+      'oro-metalizado': '#d4af37',
+      'ngd-fusion': '#090c14',
+      'claro': '#ffffff'
+    };
+    if (metaTheme) metaTheme.setAttribute('content', map[t] || '#0038a8');
+  });
+
+  // ==================== FONDO DEL LIENZO ====================
+  function setStageBg(val) {
+    state.canvasBg = val;
+    document.querySelectorAll('.bg-dot').forEach((d) => {
+      d.classList.toggle('active', d.dataset.bg === val);
+    });
+    if (val === 'checker') {
+      stageWrapper.classList.add('bg-checker');
+      stageWrapper.style.backgroundColor = '';
+    } else {
+      stageWrapper.classList.remove('bg-checker');
+      stageWrapper.style.backgroundColor = val;
+    }
+  }
+
+  document.querySelectorAll('.bg-dot').forEach((dot) => {
+    dot.addEventListener('click', () => setStageBg(dot.dataset.bg));
+  });
+
+  canvasBgCustom.addEventListener('input', (e) => setStageBg(e.target.value));
+
+  // ==================== COMPARADOR ANTES / DESPUÉS ====================
+  function updateCompareView() {
+    if (!state.origImg) return;
+    const on = compareToggle.checked;
+    const pct = parseInt(compareSlider.value, 10);
+    compareVal.textContent = on ? `${pct}%` : 'Solo resultado';
+    compareSlider.disabled = !on;
+    if (on) {
+      afterCanvas.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      compareLine.style.display = 'block';
+      compareLine.style.left = `${pct}%`;
+      tagBefore.style.display = 'block';
+      tagAfter.style.display = 'block';
+    } else {
+      afterCanvas.style.clipPath = 'inset(0 0 0 0)';
+      compareLine.style.display = 'none';
+      tagBefore.style.display = 'none';
+      tagAfter.style.display = 'none';
+    }
+  }
+
+  compareToggle.addEventListener('change', updateCompareView);
+  compareSlider.addEventListener('input', updateCompareView);
+
+  // ==================== CARGA DE IMAGEN ====================
+  btnUpload.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        state.origImg = img;
+        state.origRatio = img.width / img.height;
+
+        // Ajustar medidas iniciales en cm manteniendo proporción
+        const baseW = 20;
+        widthCm.value = baseW.toFixed(1);
+        heightCm.value = (baseW / state.origRatio).toFixed(1);
+        updateDpiInfo();
+
+        // Lienzo de vista previa rápido (máximo 1100px en el lado mayor para fluidez en móvil)
+        const maxSide = 1100;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        state.previewW = Math.max(1, Math.round(img.width * scale));
+        state.previewH = Math.max(1, Math.round(img.height * scale));
+
+        beforeCanvas.width = afterCanvas.width = state.previewW;
+        beforeCanvas.height = afterCanvas.height = state.previewH;
+
+        beforeCtx.clearRect(0, 0, state.previewW, state.previewH);
+        beforeCtx.drawImage(img, 0, 0, state.previewW, state.previewH);
+        state.origImageData = beforeCtx.getImageData(0, 0, state.previewW, state.previewH);
+
+        emptyMsg.style.display = 'none';
+        canvasHolder.style.display = 'block';
+
+        // Habilitar botones
+        [
+          btnEyedropper, btnHalftoneAll, btnHalftoneNone, btnResetColors,
+          btnDlPalettePng, btnDlPaletteTxt, btnExportPng, btnExportPsd,
+          btnExportSvg, btnExportEps
+        ].forEach((b) => (b.disabled = false));
+
+        extractPalette(state.origImageData);
+        updateCompareView();
+        scheduleRender();
+        showToast('Imagen cargada y paleta generada');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ==================== EXTRACCIÓN DE PALETA DE COLORES ====================
+  function extractPalette(imgData) {
+    const data = imgData.data;
+    const buckets = new Map();
+    const step = Math.max(1, Math.floor((data.length / 4) / 28000));
+
+    // Cuantizar en bloques de 16 para agrupar tonos idénticos con rapidez
+    for (let i = 0; i < data.length; i += 4 * step) {
+      const a = data[i + 3];
+      if (a < 25) continue;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const key = `${r >> 4}_${g >> 4}_${b >> 4}`;
+      let entry = buckets.get(key);
+      if (!entry) {
+        entry = { rSum: 0, gSum: 0, bSum: 0, count: 0 };
+        buckets.set(key, entry);
+      }
+      entry.rSum += r;
+      entry.gSum += g;
+      entry.bSum += b;
+      entry.count++;
+    }
+
+    const sorted = Array.from(buckets.values())
+      .map((e) => ({
+        r: Math.round(e.rSum / e.count),
+        g: Math.round(e.gSum / e.count),
+        b: Math.round(e.bSum / e.count),
+        count: e.count
+      }))
+      .sort((a, b) => b.count - a.count);
+
+    // Fusionar colores demasiado cercanos para presentar una paleta limpia (hasta 24 colores)
+    const finalColors = [];
+    for (const c of sorted) {
+      const tooClose = finalColors.some(
+        (fc) => Math.hypot(fc.r - c.r, fc.g - c.g, fc.b - c.b) < 28
+      );
+      if (!tooClose) {
+        finalColors.push({
+          r: c.r,
+          g: c.g,
+          b: c.b,
+          hex: rgbToHex(c.r, c.g, c.b),
+          cmyk: rgbToCmyk(c.r, c.g, c.b),
+          remove: false,
+          halftone: false
+        });
+      }
+      if (finalColors.length >= 24) break;
+    }
+
+    state.palette = finalColors;
+    renderPaletteUI();
+  }
+
+  function renderPaletteUI() {
+    paletteCount.textContent = `${state.palette.length} colores`;
+    paletteGrid.innerHTML = '';
+
+    state.palette.forEach((col, idx) => {
+      const card = document.createElement('div');
+      card.className = 'swatch-item' + (col.remove ? ' is-removed' : '') + (col.halftone ? ' is-halftone' : '');
+      card.innerHTML = `
+        <div class="swatch-top">
+          <div class="swatch-color" style="background:${col.hex}"></div>
+          <div class="swatch-codes">
+            <span class="hex">${col.hex}</span>
+            <span class="rgb">RGB(${col.r},${col.g},${col.b})</span>
+          </div>
+        </div>
+        <div class="swatch-actions">
+          <button class="swatch-btn ${col.remove ? 'del-on' : ''}" data-act="remove" data-i="${idx}">
+            ${col.remove ? 'Eliminado' : 'Eliminar'}
+          </button>
+          <button class="swatch-btn ${col.halftone ? 'ht-on' : ''}" data-act="halftone" data-i="${idx}">
+            ${col.halftone ? 'Trama ON' : 'Semitono'}
+          </button>
+        </div>
+      `;
+      paletteGrid.appendChild(card);
+    });
+  }
+
+  paletteGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.swatch-btn');
+    if (!btn) return;
+    const i = parseInt(btn.dataset.i, 10);
+    const act = btn.dataset.act;
+    const col = state.palette[i];
+    if (!col) return;
+
+    if (act === 'remove') {
+      col.remove = !col.remove;
+      if (col.remove) col.halftone = false;
+    } else if (act === 'halftone') {
+      col.halftone = !col.halftone;
+      if (col.halftone) col.remove = false;
+    }
+    renderPaletteUI();
+    scheduleRender();
+  });
+
+  // Cuentagotas táctil sobre el lienzo
+  btnEyedropper.addEventListener('click', () => {
+    state.eyedropperActive = !state.eyedropperActive;
+    btnEyedropper.classList.toggle('btn-active', state.eyedropperActive);
+    beforeCanvas.style.cursor = state.eyedropperActive ? 'crosshair' : 'default';
+    if (state.eyedropperActive) showToast('Toca un color en la imagen para añadirlo a la paleta');
+  });
+
+  beforeCanvas.addEventListener('click', (e) => {
+    if (!state.eyedropperActive || !state.origImageData) return;
+    const rect = beforeCanvas.getBoundingClientRect();
+    const x = Math.floor(((e.clientX - rect.left) / rect.width) * state.previewW);
+    const y = Math.floor(((e.clientY - rect.top) / rect.height) * state.previewH);
+    const idx = (y * state.previewW + x) * 4;
+    const d = state.origImageData.data;
+    if (d[idx + 3] < 10) {
+      showToast('Esa zona es transparente');
+      return;
+    }
+    const r = d[idx], g = d[idx + 1], b = d[idx + 2];
+    const hex = rgbToHex(r, g, b);
+    if (!state.palette.some((c) => c.hex === hex)) {
+      state.palette.unshift({
+        r, g, b, hex,
+        cmyk: rgbToCmyk(r, g, b),
+        remove: false,
+        halftone: false
+      });
+      renderPaletteUI();
+    }
+    state.eyedropperActive = false;
+    btnEyedropper.classList.remove('btn-active');
+    beforeCanvas.style.cursor = 'default';
+    showToast(`Color añadido: ${hex}`);
+  });
+
+  btnHalftoneAll.addEventListener('click', () => {
+    state.palette.forEach((c) => { if (!c.remove) c.halftone = true; });
+    renderPaletteUI();
+    scheduleRender();
+  });
+
+  btnHalftoneNone.addEventListener('click', () => {
+    state.palette.forEach((c) => { c.halftone = false; });
+    renderPaletteUI();
+    scheduleRender();
+  });
+
+  btnResetColors.addEventListener('click', () => {
+    state.palette.forEach((c) => { c.remove = false; c.halftone = false; });
+    renderPaletteUI();
+    scheduleRender();
+  });
+
+  // ==================== DESCARGA DE PALETA CON CÓDIGOS ====================
+  btnDlPalettePng.addEventListener('click', () => {
+    if (!state.palette.length) return;
+    const cols = 3;
+    const cardW = 320, cardH = 110, pad = 20, headerH = 95;
+    const rows = Math.ceil(state.palette.length / cols);
+    const c = document.createElement('canvas');
+    c.width = cols * cardW + (cols + 1) * pad;
+    c.height = headerH + rows * cardH + (rows + 1) * pad;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#0b1120';
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Encabezado
+    const grad = ctx.createLinearGradient(0, 0, c.width, 0);
+    grad.addColorStop(0, '#0038a8');
+    grad.addColorStop(0.5, '#d4af37');
+    grad.addColorStop(1, '#e85d04');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, c.width, 6);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 28px Arial, sans-serif';
+    ctx.fillText('NGD (Naldo Grafic Dessing) — Paleta de Colores', pad, 46);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '16px Arial, sans-serif';
+    ctx.fillText(`Total: ${state.palette.length} colores extraídos con códigos HEX, RGB y CMYK`, pad, 74);
+
+    state.palette.forEach((col, i) => {
+      const colIdx = i % cols;
+      const rowIdx = Math.floor(i / cols);
+      const x = pad + colIdx * (cardW + pad);
+      const y = headerH + pad + rowIdx * (cardH + pad);
+
+      ctx.fillStyle = '#152036';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.fillRect(x, y, cardW, cardH);
+      ctx.strokeRect(x, y, cardW, cardH);
+
+      ctx.fillStyle = col.hex;
+      ctx.fillRect(x + 12, y + 12, 86, 86);
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.strokeRect(x + 12, y + 12, 86, 86);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 21px monospace';
+      ctx.fillText(col.hex, x + 112, y + 36);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '14px monospace';
+      ctx.fillText(`RGB(${col.r}, ${col.g}, ${col.b})`, x + 112, y + 60);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '13px monospace';
+      ctx.fillText(col.cmyk, x + 112, y + 82);
+
+      if (col.remove || col.halftone) {
+        ctx.fillStyle = col.remove ? '#ef4444' : '#d4af37';
+        ctx.font = 'bold 12px Arial, sans-serif';
+        ctx.fillText(col.remove ? '● ELIMINADO' : '● SEMITONO', x + 112, y + 100);
+      }
+    });
+
+    c.toBlob((blob) => {
+      triggerDownload(blob, 'NGD_Paleta_Colores.png');
+      showToast('Paleta PNG descargada');
+    }, 'image/png');
+  });
+
+  btnDlPaletteTxt.addEventListener('click', () => {
+    if (!state.palette.length) return;
+    let txt = 'NGD (Naldo Grafic Dessing) - CODIGOS DE PALETA DE COLORES\n';
+    txt += '=========================================================\n\n';
+    state.palette.forEach((c, i) => {
+      const estado = c.remove ? ' [ELIMINADO]' : c.halftone ? ' [SEMITONO]' : '';
+      txt += `${String(i + 1).padStart(2, '0')}. ${c.hex} | RGB(${c.r}, ${c.g}, ${c.b}) | ${c.cmyk}${estado}\n`;
+    });
+    triggerDownload(new Blob([txt], { type: 'text/plain;charset=utf-8' }), 'NGD_Codigos_Paleta.txt');
+    showToast('Códigos .TXT descargados');
+  });
+
+  // ==================== MOTOR DE PROCESAMIENTO ====================
+  function processImageData(srcData, w, h, gridScale = 1) {
+    const out = new ImageData(w, h);
+    const src = srcData.data;
+    const dst = out.data;
+
+    const tolDist = parseInt(toleranceSlider.value, 10) * 2.55;
+    const tolSq = tolDist * tolDist;
+
+    const removeColors = state.palette.filter((c) => c.remove);
+    const halftoneColors = state.palette.filter((c) => c.halftone);
+    const hasRemove = removeColors.length > 0;
+    const hasHalftone = halftoneColors.length > 0;
+
+    const baseGrid = parseInt(htSize.value, 10); // mínimo 1px
+    const gridSize = baseGrid === 1 ? 1 : Math.max(1, baseGrid * gridScale);
+    const intensityPct = parseInt(htIntensity.value, 10); // 1% a 100%
+    const intensity = intensityPct / 100;
+    const angleRad = (parseInt(htAngle.value, 10) * Math.PI) / 180;
+    const cosA = Math.cos(angleRad);
+    const sinA = Math.sin(angleRad);
+    const mode = htMode.value;
+    const maxR = gridSize * 0.70710678;
+
+    const alphaCutPct = parseInt(alphaThresh.value, 10);
+    const alphaCutVal = Math.round((alphaCutPct / 100) * 255);
+    const harden = alphaHarden.checked;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        let a = src[i + 3];
+        if (a === 0) continue;
+
+        const r = src[i], g = src[i + 1], b = src[i + 2];
+
+        // 1. Eliminar colores seleccionados
+        if (hasRemove) {
+          let matchDel = false;
+          for (let k = 0; k < removeColors.length; k++) {
+            const c = removeColors[k];
+            const dr = r - c.r, dg = g - c.g, db = b - c.b;
+            if (dr * dr + dg * dg + db * db <= tolSq) {
+              matchDel = true;
+              break;
+            }
+          }
+          if (matchDel) continue;
+        }
+
+        // 2. Graduar y eliminar semitransparencias
+        if (alphaCutPct > 0) {
+          if (a < alphaCutVal) continue;
+          if (harden) a = 255;
+        }
+
+        // 3. Semitonos selectivos por color
+        if (hasHalftone) {
+          let applyHt = false;
+          for (let k = 0; k < halftoneColors.length; k++) {
+            const c = halftoneColors[k];
+            const dr = r - c.r, dg = g - c.g, db = b - c.b;
+            if (dr * dr + dg * dg + db * db <= tolSq) {
+              applyHt = true;
+              break;
+            }
+          }
+
+          if (applyHt) {
+            let coverage = intensity; // 0.01 a 1.00
+            if (mode === 'tone') {
+              const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+              const toneWeight = Math.max(0.08, 1 - lum * 0.75);
+              coverage = Math.min(1, Math.max(0.01, intensity * toneWeight * 1.25));
+            }
+
+            let keepDot = false;
+            if (gridSize <= 1.2) {
+              // Trama fina de 1px con resolución de 1% mediante matriz 10x10
+              const threshold = MATRIX_10[y % 10][x % 10];
+              keepDot = coverage * 100 > threshold;
+            } else {
+              const rx = x * cosA - y * sinA;
+              const ry = x * sinA + y * cosA;
+              const cellX = Math.floor(rx / gridSize);
+              const cellY = Math.floor(ry / gridSize);
+              const cx = (cellX + 0.5) * gridSize;
+              const cy = (cellY + 0.5) * gridSize;
+              const dist = Math.hypot(rx - cx, ry - cy);
+              const radius = maxR * Math.sqrt(coverage);
+
+              if (radius >= 0.52) {
+                keepDot = dist <= radius;
+              } else {
+                // Para porcentajes muy bajos (1%-10%) en tramas pequeñas: puntos precisos de 1px
+                const hash = Math.abs((cellX * 73 + cellY * 37) % 100);
+                keepDot = dist <= 0.65 && hash < Math.max(1, Math.round(coverage * 100));
+              }
+            }
+
+            if (!keepDot) continue;
+            if (harden) a = 255;
+          }
+        }
+
+        dst[i] = r;
+        dst[i + 1] = g;
+        dst[i + 2] = b;
+        dst[i + 3] = a;
+      }
+    }
+    return out;
+  }
+
+  function scheduleRender() {
+    if (!state.origImageData) return;
+    clearTimeout(state.renderTimer);
+    state.renderTimer = setTimeout(() => {
+      const processed = processImageData(state.origImageData, state.previewW, state.previewH, 1);
+      afterCtx.clearRect(0, 0, state.previewW, state.previewH);
+      afterCtx.putImageData(processed, 0, 0);
+    }, 35);
+  }
+
+  // ==================== EVENTOS DE CONTROLES ====================
+  toleranceSlider.addEventListener('input', () => {
+    toleranceVal.textContent = `${toleranceSlider.value}%`;
+    scheduleRender();
+  });
+
+  htSize.addEventListener('input', () => {
+    htSizeVal.textContent = `${htSize.value} px`;
+    scheduleRender();
+  });
+
+  htIntensity.addEventListener('input', () => {
+    htIntensityVal.textContent = `${htIntensity.value}%`;
+    scheduleRender();
+  });
+
+  htAngle.addEventListener('input', () => {
+    htAngleVal.textContent = `${htAngle.value}°`;
+    scheduleRender();
+  });
+
+  htMode.addEventListener('change', scheduleRender);
+
+  alphaThresh.addEventListener('input', () => {
+    const v = parseInt(alphaThresh.value, 10);
+    alphaThreshVal.textContent = v === 0 ? '0% (Desactivado)' : `${v}%`;
+    scheduleRender();
+  });
+
+  alphaHarden.addEventListener('change', scheduleRender);
+
+  widthCm.addEventListener('input', () => {
+    if (lockRatio.checked && state.origImg) {
+      const w = parseFloat(widthCm.value) || 1;
+      heightCm.value = (w / state.origRatio).toFixed(1);
+    }
+    updateDpiInfo();
+  });
+
+  heightCm.addEventListener('input', () => {
+    if (lockRatio.checked && state.origImg) {
+      const h = parseFloat(heightCm.value) || 1;
+      widthCm.value = (h * state.origRatio).toFixed(1);
+    }
+    updateDpiInfo();
+  });
+
+  // ==================== RENDER FINAL A 300 DPI ====================
+  function renderExportCanvas(maxPixelsCap = 25000000) {
+    const wCm = Math.max(0.5, parseFloat(widthCm.value) || 20);
+    const hCm = Math.max(0.5, parseFloat(heightCm.value) || 20);
+    let outW = Math.round((wCm / 2.54) * 300);
+    let outH = Math.round((hCm / 2.54) * 300);
+
+    // Protección de memoria para teléfonos Android si se colocan medidas gigantes
+    if (outW * outH > maxPixelsCap) {
+      const ratio = Math.sqrt(maxPixelsCap / (outW * outH));
+      outW = Math.max(1, Math.round(outW * ratio));
+      outH = Math.max(1, Math.round(outH * ratio));
+    }
+
+    const c = document.createElement('canvas');
+    c.width = outW;
+    c.height = outH;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(state.origImg, 0, 0, outW, outH);
+
+    const raw = ctx.getImageData(0, 0, outW, outH);
+    const gridScale = outW / state.previewW;
+    const processed = processImageData(raw, outW, outH, gridScale);
+
+    ctx.clearRect(0, 0, outW, outH);
+    if (!exportNoBg.checked && state.canvasBg !== 'checker') {
+      ctx.fillStyle = state.canvasBg;
+      ctx.fillRect(0, 0, outW, outH);
+      const tmp = document.createElement('canvas');
+      tmp.width = outW; tmp.height = outH;
+      tmp.getContext('2d').putImageData(processed, 0, 0);
+      ctx.drawImage(tmp, 0, 0);
+    } else {
+      ctx.putImageData(processed, 0, 0);
+    }
+
+    return { canvas: c, wCm, hCm, outW, outH };
+  }
+
+  // ==================== INYECTOR DE METADATOS 300 DPI (pHYs) EN PNG ====================
+  function makeCrcTable() {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    return table;
+  }
+  const CRC_TABLE = makeCrcTable();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  async function addPng300DpiChunk(pngBlob) {
+    const buf = new Uint8Array(await pngBlob.arrayBuffer());
+    const ppm = Math.round(300 / 0.0254); // 11811 px/metro = 300 DPI exactos
+    const chunk = new Uint8Array(21);
+    const dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9); // longitud de datos
+    chunk.set([0x70, 0x48, 0x59, 0x73], 4); // "pHYs"
+    dv.setUint32(8, ppm);
+    dv.setUint32(12, ppm);
+    chunk[16] = 1; // unidad: metros
+    dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+
+    const out = new Uint8Array(buf.length + 21);
+    out.set(buf.subarray(0, 33), 0);
+    out.set(chunk, 33);
+    out.set(buf.subarray(33), 54);
+    return new Blob([out], { type: 'image/png' });
+  }
+
+  // ==================== EXPORTAR PNG 300 DPI ====================
+  btnExportPng.addEventListener('click', () => {
+    showToast('Generando PNG a 300 DPI...');
+    setTimeout(() => {
+      const { canvas, wCm, hCm } = renderExportCanvas();
+      canvas.toBlob(async (blob) => {
+        const dpiBlob = await addPng300DpiChunk(blob);
+        triggerDownload(dpiBlob, `NGD_${wCm.toFixed(1)}x${hCm.toFixed(1)}cm_300DPI.png`);
+        showToast('PNG 300 DPI descargado');
+      }, 'image/png');
+    }, 50);
+  });
+
+  // ==================== CODIFICADOR BINARIO REAL .PSD (PHOTOSHOP) ====================
+  function buildPsdBlob(imageData) {
+    const w = imageData.width;
+    const h = imageData.height;
+    const pxCount = w * h;
+    const d = imageData.data;
+
+    // 1 capa RGBA real editable + compuesto RGBA (300 DPI en cm)
+    const layerRecordLen = 74;
+    const chDataLen = 4 * (2 + pxCount);
+    const layerInfoLen = 2 + layerRecordLen + chDataLen;
+    const layerMaskSectionLen = 4 + layerInfoLen + 4;
+    const resSectionLen = 28; // ResolutionInfo 300 DPI
+    const totalSize = 26 + 4 + (4 + resSectionLen) + (4 + layerMaskSectionLen) + (2 + 4 * pxCount);
+
+    const buffer = new ArrayBuffer(totalSize);
+    const view = new DataView(buffer);
+    const u8 = new Uint8Array(buffer);
+    let pos = 0;
+
+    const writeStr = (s) => { for (let i = 0; i < s.length; i++) u8[pos++] = s.charCodeAt(i); };
+
+    // 1. Header (26 bytes)
+    writeStr('8BPS');
+    view.setUint16(pos, 1); pos += 2; // Versión 1
+    pos += 6; // Reservado
+    view.setUint16(pos, 4); pos += 2; // 4 canales (RGBA)
+    view.setUint32(pos, h); pos += 4;
+    view.setUint32(pos, w); pos += 4;
+    view.setUint16(pos, 8); pos += 2; // 8 bits/canal
+    view.setUint16(pos, 3); pos += 2; // Modo RGB
+
+    // 2. Color Mode Data (4 bytes)
+    view.setUint32(pos, 0); pos += 4;
+
+    // 3. Image Resources: Resolución 300 DPI en centímetros
+    view.setUint32(pos, resSectionLen); pos += 4;
+    writeStr('8BIM');
+    view.setUint16(pos, 1005); pos += 2; // ResolutionInfo
+    view.setUint16(pos, 0); pos += 2; // Nombre vacío
+    view.setUint32(pos, 16); pos += 4; // Tamaño de datos
+    view.setUint32(pos, 300 << 16); pos += 4; // hRes 300 fixed-point
+    view.setUint16(pos, 1); pos += 2; // px/pulgada
+    view.setUint16(pos, 2); pos += 2; // ancho en cm
+    view.setUint32(pos, 300 << 16); pos += 4; // vRes 300 fixed-point
+    view.setUint16(pos, 1); pos += 2;
+    view.setUint16(pos, 2); pos += 2; // alto en cm
+
+    // 4. Layer and Mask Info (Capa editable transparente "NGD_300")
+    view.setUint32(pos, layerMaskSectionLen); pos += 4;
+    view.setUint32(pos, layerInfoLen); pos += 4;
+    view.setInt16(pos, -1); pos += 2; // 1 capa, compuesto incluye alfa
+
+    view.setInt32(pos, 0); pos += 4; // Top
+    view.setInt32(pos, 0); pos += 4; // Left
+    view.setInt32(pos, h); pos += 4; // Bottom
+    view.setInt32(pos, w); pos += 4; // Right
+    view.setUint16(pos, 4); pos += 2; // 4 canales
+
+    const chIds = [-1, 0, 1, 2]; // Alfa, R, G, B
+    for (const cid of chIds) {
+      view.setInt16(pos, cid); pos += 2;
+      view.setUint32(pos, 2 + pxCount); pos += 4;
+    }
+
+    writeStr('8BIM');
+    writeStr('norm');
+    u8[pos++] = 255; // Opacidad 100%
+    u8[pos++] = 0;   // Clipping
+    u8[pos++] = 0;   // Flags
+    u8[pos++] = 0;   // Filler
+    view.setUint32(pos, 16); pos += 4; // Extra data length
+    view.setUint32(pos, 0); pos += 4;  // Layer mask len
+    view.setUint32(pos, 0); pos += 4;  // Blending ranges len
+    u8[pos++] = 7; writeStr('NGD_300'); // Nombre Pascal padded a 8 bytes
+
+    // Canales de la capa: Alfa(3), R(0), G(1), B(2)
+    const layerOffsets = [3, 0, 1, 2];
+    for (const off of layerOffsets) {
+      view.setUint16(pos, 0); pos += 2; // Sin compresión (Raw)
+      for (let p = 0; p < pxCount; p++) u8[pos++] = d[p * 4 + off];
+    }
+
+    view.setUint32(pos, 0); pos += 4; // Global layer mask
+
+    // 5. Imagen compuesta final (R, G, B, A)
+    view.setUint16(pos, 0); pos += 2;
+    for (let ch = 0; ch < 4; ch++) {
+      for (let p = 0; p < pxCount; p++) u8[pos++] = d[p * 4 + ch];
+    }
+
+    return new Blob([buffer], { type: 'image/vnd.adobe.photoshop' });
+  }
+
+  btnExportPsd.addEventListener('click', () => {
+    showToast('Generando PSD editable...');
+    setTimeout(() => {
+      try {
+        // Límite seguro de ~7 MP para evitar desbordamiento de RAM en móviles Android
+        const { canvas, wCm, hCm } = renderExportCanvas(7000000);
+        const imgData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+        const psdBlob = buildPsdBlob(imgData);
+        triggerDownload(psdBlob, `NGD_${wCm.toFixed(1)}x${hCm.toFixed(1)}cm.psd`);
+        showToast('Archivo PSD descargado');
+      } catch (err) {
+        showToast('Reduce las medidas en cm para exportar PSD en este teléfono');
+      }
+    }, 60);
+  });
+
+  // ==================== EXPORTAR SVG (CORELDRAW / ILLUSTRATOR EN CM) ====================
+  btnExportSvg.addEventListener('click', () => {
+    showToast('Generando SVG en centímetros reales...');
+    setTimeout(() => {
+      const { canvas, wCm, hCm, outW, outH } = renderExportCanvas();
+      const dataUrl = canvas.toDataURL('image/png');
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="${wCm.toFixed(2)}cm" height="${hCm.toFixed(2)}cm" viewBox="0 0 ${outW} ${outH}">
+  <title>NGD (Naldo Grafic Dessing)</title>
+  <image width="${outW}" height="${outH}" href="${dataUrl}" />
+</svg>`;
+      triggerDownload(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `NGD_${wCm.toFixed(1)}x${hCm.toFixed(1)}cm_Corel_AI.svg`);
+      showToast('SVG descargado (abre a escala real en CorelDRAW e Illustrator)');
+    }, 50);
+  });
+
+  // ==================== EXPORTAR EPS (CORELDRAW / ILLUSTRATOR) ====================
+  btnExportEps.addEventListener('click', () => {
+    showToast('Generando archivo EPS...');
+    setTimeout(() => {
+      const { canvas, wCm, hCm } = renderExportCanvas(1800000);
+      const w = canvas.width, h = canvas.height;
+      const ptW = Math.round((wCm / 2.54) * 72);
+      const ptH = Math.round((hCm / 2.54) * 72);
+      const d = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+
+      const hexRows = [];
+      const hexChars = '0123456789ABCDEF';
+      for (let y = 0; y < h; y++) {
+        let row = '';
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const a = d[i + 3] / 255;
+          // Composición limpia sobre blanco para compatibilidad PostScript Level 2
+          const r = Math.round(d[i] * a + 255 * (1 - a));
+          const g = Math.round(d[i + 1] * a + 255 * (1 - a));
+          const b = Math.round(d[i + 2] * a + 255 * (1 - a));
+          row += hexChars[r >> 4] + hexChars[r & 15] +
+                 hexChars[g >> 4] + hexChars[g & 15] +
+                 hexChars[b >> 4] + hexChars[b & 15];
+        }
+        hexRows.push(row);
+      }
+
+      const eps = `%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: NGD (Naldo Grafic Dessing)
+%%BoundingBox: 0 0 ${ptW} ${ptH}
+%%EndComments
+gsave
+${ptW} ${ptH} scale
+/picstr ${w * 3} string def
+${w} ${h} 8 [${w} 0 0 -${h} 0 ${h}]
+{ currentfile picstr readhexstring pop }
+false 3 colorimage
+${hexRows.join('\n')}
+grestore
+%%EOF`;
+
+      triggerDownload(new Blob([eps], { type: 'application/postscript' }), `NGD_${wCm.toFixed(1)}x${hCm.toFixed(1)}cm.eps`);
+      showToast('EPS descargado');
+    }, 60);
+  });
+
+  updateDpiInfo();
+})();
+</script>
+</body>
+</html>
